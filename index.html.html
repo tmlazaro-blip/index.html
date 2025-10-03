@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frases hechas en inglés — 50 expresiones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html,body { height: 100%; font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .icon-bg { font-size: 2.2rem; line-height: 1; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-700 min-h-screen flex items-center justify-center p-6">
+  <main class="max-w-4xl w-full">
+    <div class="glass rounded-3xl p-6 md:p-10 shadow-2xl text-white">
+      <header class="flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-yellow-200 drop-shadow-lg">Aprende frases hechas en inglés</h1>
+          <p class="mt-1 text-sm text-white/80">Explora expresiones, lee ejemplos y pon a prueba lo aprendido con tests.</p>
+        </div>
+        <div class="flex-shrink-0">
+          <button id="newBtn" class="bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 transition px-4 py-2 rounded-xl text-sm font-bold shadow-lg">Nueva frase</button>
+        </div>
+      </header>
+
+      <section id="studySection" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 rounded-xl p-5 bg-white/8">
+          <div class="flex items-center gap-4">
+            <div id="emoji" class="icon-bg w-16 h-16 flex items-center justify-center rounded-lg bg-white/10 text-3xl">💡</div>
+            <div>
+              <p class="text-sm text-white/80 italic">Expresión en inglés</p>
+              <h2 id="idiom" class="text-2xl md:text-3xl font-bold mt-1 leading-tight text-white">Break the ice</h2>
+              <p id="translation" class="mt-1 text-white/80">Romper el hielo</p>
+            </div>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <button id="playIdiom" class="bg-indigo-500 hover:bg-indigo-600 transition px-3 py-2 rounded-md text-xs font-semibold">🔊 Escuchar expresión</button>
+          </div>
+
+          <div class="mt-5 rounded-lg p-4 bg-white/6">
+            <h3 class="font-semibold text-lg">Ejemplo de uso</h3>
+            <p id="story" class="mt-2 text-white/85">...</p>
+          </div>
+
+          <div class="mt-5 rounded-lg p-4 bg-white/6">
+            <h3 class="font-semibold text-lg">Consejo para memorizar</h3>
+            <p id="tip" class="mt-2 text-white/85">...</p>
+          </div>
+        </div>
+
+        <aside class="rounded-xl p-5 bg-white/6 flex flex-col gap-4">
+          <div class="text-sm">
+            <p class="text-white/80">Vistas: <span id="seenCount">0</span></p>
+          </div>
+          <div class="mt-auto text-xs text-white/80">
+            <p>Pulsa "Nueva frase" para ver otra expresión. Cada 5 vistas aparecerá un test.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="testSection" class="mt-6 hidden">
+        <div class="rounded-xl p-5 bg-white/8">
+          <h3 class="text-lg font-semibold text-white">Test: completa la frase</h3>
+          <p id="testSentence" class="mt-3 text-white/85 text-sm"></p>
+          <div id="options" class="mt-4 grid grid-cols-1 gap-3"></div>
+          <p id="feedback" class="mt-4 text-lg font-bold"></p>
+          <div class="mt-4">
+            <button id="continueBtn" class="bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-lg text-sm font-semibold hidden">Continuar</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-6 text-center text-xs text-white/70">
+        <p>Archivo offline — abre en tu navegador y ¡a practicar!</p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const IDIOMS = [{"idiom": "Break the ice", "translation": "Romper el hielo", "story": "At the networking event, Tom told a silly anecdote — it helped break the ice and people started talking.", "tip": "Imagina romper un bloque de hielo para empezar a conectar.", "emoji": "🧊", "tests": ["To get people chatting, the host told a few jokes to _____.", "At the conference they organized a game to _____ among attendees."]}, {"idiom": "Hit the books", "translation": "Ponerse a estudiar", "story": "She had to hit the books all weekend to prepare for her exam.", "tip": "Visualiza golpear los libros para estudiar intensamente.", "emoji": "📚", "tests": ["I can’t go out tonight; I need to _____ for the test.", "If you want to learn quickly, you should _____ regularly."]}, {"idiom": "Piece of cake", "translation": "Pan comido", "story": "For him the piano exam was a piece of cake after years of practice.", "tip": "Piensa en comerte un trozo de pastel de un bocado.", "emoji": "🍰", "tests": ["Compared to the last task, this one is a _____.", "For an experienced chef, this recipe is a _____."]}, {"idiom": "Cost an arm and a leg", "translation": "Costar un ojo de la cara", "story": "Their holiday would cost an arm and a leg so they postponed it.", "tip": "Imagina pagar con partes del cuerpo: exageración por algo caro.", "emoji": "💸", "tests": ["That luxury car will _____, so they saved for years.", "The renovations would _____ if they used top-quality materials."]}, {"idiom": "Bite the bullet", "translation": "Afrontar algo difícil", "story": "He decided to bite the bullet and tell his boss the truth.", "tip": "Morder una bala para superar el miedo.", "emoji": "🦷", "tests": ["She had to _____ and admit she was wrong.", "When the deadline arrived he chose to _____ and finish the report."]}, {"idiom": "Under the weather", "translation": "Sentirse indispuesto", "story": "I felt under the weather and stayed home from work.", "tip": "Asocia con estar debajo de una nube que te hace sentir mal.", "emoji": "🌧️", "tests": ["I won’t be at the meeting; I’m feeling _____.", "He sounded _____ on the phone so he rested."]}, {"idiom": "Once in a blue moon", "translation": "Muy rara vez", "story": "He calls his old friend once in a blue moon.", "tip": "Imagina una luna azul: sucede casi nunca.", "emoji": "🌙", "tests": ["We only go out to that restaurant _____; it's expensive.", "They visit their hometown _____, usually for holidays."]}, {"idiom": "Spill the beans", "translation": "Revelar un secreto", "story": "She spilled the beans about the surprise party by accident.", "tip": "Visualiza un bote de frijoles volcando secretos.", "emoji": "🫘", "tests": ["Don’t _____ about the plan; it’s a secret.", "He nearly _____ when he mentioned the date in front of her."]}, {"idiom": "Let the cat out of the bag", "translation": "Revelar un secreto sin querer", "story": "He let the cat out of the bag and ruined the surprise.", "tip": "Imagina un gato escapando de una bolsa: secreto descubierto.", "emoji": "🐈", "tests": ["She accidentally _____ and spoiled the surprise.", "Try not to _____ until we confirm everything."]}, {"idiom": "Kick the bucket", "translation": "Morir (eufemismo)", "story": "The old writer sadly kicked the bucket last year.", "tip": "Imagina dar una patada a un balde como metáfora de morir.", "emoji": "🪣", "tests": ["The character in the novel _____ at the end.", "He joked about what he would do after he _____."]}, {"idiom": "Burn the midnight oil", "translation": "Trabajar de noche", "story": "She burned the midnight oil finishing the thesis before the deadline.", "tip": "Piensa en una lámpara de aceite encendida durante la noche.", "emoji": "🕯️", "tests": ["He had to _____ to meet the submission date.", "Students often _____ during exam season."]}, {"idiom": "Hit the sack", "translation": "Irse a la cama", "story": "After the long flight he hit the sack immediately.", "tip": "Imagínate golpeando un saco que es la cama.", "emoji": "🛏️", "tests": ["I’m exhausted — I’m going to _____.", "After the party they all decided to _____."]}, {"idiom": "The ball is in your court", "translation": "Te toca a ti decidir", "story": "I’ve done my part; now the ball is in your court.", "tip": "Visualiza una pelota en tu lado de la pista: es tu turno.", "emoji": "🎾", "tests": ["I’ve sent the proposal; now the _____ is in your _____.", "They made an offer, so the _____ is now in their _____."]}, {"idiom": "Break a leg", "translation": "Buena suerte", "story": "Before the show she told the actor to break a leg.", "tip": "Expresión teatral para desear suerte, curiosa por su literalidad.", "emoji": "🎭", "tests": ["Everyone told him to _____ before his performance.", "Before the audition she whispered '_____'."]}, {"idiom": "Call it a day", "translation": "Dar por terminado", "story": "After finishing the tasks, they decided to call it a day.", "tip": "Piensa en declarar el final del trabajo del día.", "emoji": "☀️", "tests": ["We’ve fixed most bugs; let's _____ and continue tomorrow.", "After hours of work, the team agreed to _____."]}, {"idiom": "Hit the nail on the head", "translation": "Dar en el clavo", "story": "Her comment really hit the nail on the head.", "tip": "Imagina un clavo golpeado justo en el punto correcto.", "emoji": "🔨", "tests": ["His analysis _____ when he described the core issue.", "With that observation she truly _____."]}, {"idiom": "Sit tight", "translation": "Esperar sin moverse", "story": "Sit tight; the doctor will call you soon.", "tip": "Siéntate quieto con paciencia hasta nueva orden.", "emoji": "🪑", "tests": ["They told us to _____ while they prepared the documents.", "Please _____ — someone will assist you shortly."]}, {"idiom": "Cut to the chase", "translation": "Ir al grano", "story": "Let’s cut to the chase and discuss the main issue.", "tip": "Imagina saltar directamente a la escena de acción: ir al punto.", "emoji": "✂️", "tests": ["We don't have much time, so _____ and tell me the plan.", "Stop with the details and _____ — what's the decision?"]}, {"idiom": "Pull someone’s leg", "translation": "Tomar el pelo / gastar una broma", "story": "He was just pulling my leg about the concert.", "tip": "Imagina tirar de la pierna en broma.", "emoji": "🦵", "tests": ["Don't worry — he's _____ about the celebrity sighting.", "She said he won the lottery but she was just _____."]}, {"idiom": "Throw in the towel", "translation": "Rendirse", "story": "After many failed attempts he threw in the towel.", "tip": "Referencia boxística: tirar la toalla cuando no puedes seguir.", "emoji": "🥊", "tests": ["After the tenth try he nearly _____ and stopped.", "Don't _____ now; you’re almost done."]}, {"idiom": "Under your nose", "translation": "Justo delante de ti", "story": "The keys were right under your nose the whole time.", "tip": "Imagina algo literalmente bajo tu nariz que no ves.", "emoji": "👃", "tests": ["You’ve been looking for it for hours — it was _____ the whole time.", "The solution was _____; you didn't notice it."]}, {"idiom": "Hit the road", "translation": "Ponerse en marcha / salir", "story": "They decided to hit the road early to avoid traffic.", "tip": "Imagina empezar a caminar por la carretera.", "emoji": "🛣️", "tests": ["We should _____ before rush hour starts.", "After breakfast they decided to _____."]}, {"idiom": "By the skin of your teeth", "translation": "Por los pelos", "story": "He passed the exam by the skin of his teeth.", "tip": "Imagínate apenas, con la piel del diente: casi no.", "emoji": "🦷", "tests": ["He escaped the crash _____ and survived.", "She completed the assignment _____ before the deadline."]}, {"idiom": "On cloud nine", "translation": "Muy feliz", "story": "He’s been on cloud nine since the promotion.", "tip": "Imagínate flotando en una nube de felicidad.", "emoji": "☁️", "tests": ["After the concert she was _____ and couldn't stop smiling.", "They were _____ when they heard the news."]}, {"idiom": "When pigs fly", "translation": "Nunca / cuando las ranas críen pelo", "story": "He’ll tidy his room when pigs fly.", "tip": "Usado para indicar que algo es imposible.", "emoji": "🐖", "tests": ["I'll believe it _____; it's highly unlikely.", "She'll apologize _____; don't hold your breath."]}, {"idiom": "Break the bank", "translation": "Salir carísimo", "story": "The renovation nearly broke the bank but it was worth it.", "tip": "Imagina romper un banco debido al gasto.", "emoji": "🏦", "tests": ["That designer bag could _____ if you're not careful.", "A long vacation can _____."]}, {"idiom": "Add fuel to the fire", "translation": "Echar más leña al fuego", "story": "Complaining will only add fuel to the fire.", "tip": "Imagina verter combustible sobre un incendio ya grande.", "emoji": "🔥", "tests": ["Arguing publicly would only _____ the situation.", "His comment _____ and made matters worse."]}, {"idiom": "Cry over spilled milk", "translation": "Lamentarse por algo irreparable", "story": "Don't cry over spilled milk — we can fix it.", "tip": "No sirve lamentarse por lo que ya pasó.", "emoji": "🥛", "tests": ["It's gone now, so don't _____; find a solution.", "We missed the train but there's no point in _____."]}, {"idiom": "Get cold feet", "translation": "Rajarse / sentir miedo antes de algo importante", "story": "She got cold feet before the presentation and almost canceled.", "tip": "Imagina los pies helados cuando el miedo aparece.", "emoji": "🦶", "tests": ["He was excited until he _____ and considered quitting.", "Don't _____ at the last minute — be confident."]}, {"idiom": "A blessing in disguise", "translation": "Una bendición disfrazada", "story": "Losing the job turned out to be a blessing in disguise.", "tip": "Algo que parece malo pero trae beneficios.", "emoji": "🎁", "tests": ["What seemed like a setback was actually _____.", "They realized the problem was _____ later on."]}, {"idiom": "Jump on the bandwagon", "translation": "Subirse al carro / seguir la moda", "story": "Once the product got popular, everyone jumped on the bandwagon.", "tip": "Imagina subirte a un carro que ya lleva mucha gente.", "emoji": "🛞", "tests": ["Many brands _____ after the trend started.", "Don't just _____; think for yourself before joining."]}, {"idiom": "Keep your chin up", "translation": "Mantén el ánimo", "story": "Keep your chin up; things will get better soon.", "tip": "Levanta la barbilla como señal de actitud positiva.", "emoji": "🙂", "tests": ["She told him to _____ despite the difficulties.", "It's hard, but try to _____ and stay positive."]}, {"idiom": "Let sleeping dogs lie", "translation": "No tocar asuntos pasados", "story": "I’d leave it alone — let sleeping dogs lie.", "tip": "No despiertes problemas ya pasados.", "emoji": "🐕", "tests": ["They decided to _____ and avoid reopening the issue.", "Sometimes it's wise to _____ instead of arguing."]}, {"idiom": "Make a long story short", "translation": "Para abreviar / en pocas palabras", "story": "To make a long story short, they decided to move abroad.", "tip": "Usa esta frase para resumir algo largo.", "emoji": "✂️", "tests": ["To _____, the event was a huge success.", "_____ — we won the contract."]}, {"idiom": "Out of the blue", "translation": "De repente / inesperadamente", "story": "Out of the blue, she received a call from an old friend.", "tip": "Algo que aparece sin advertencia, como el cielo despejado.", "emoji": "🔵", "tests": ["The offer came _____ and surprised everyone.", "He appeared _____ after months of silence."]}, {"idiom": "Pull yourself together", "translation": "Recuperarse / recomponerse", "story": "After the shock he had to pull himself together and continue.", "tip": "Imagínate arreglándote rápidamente para continuar.", "emoji": "🧍", "tests": ["Take a deep breath and _____; we need you focused.", "After the news, she managed to _____ and finish the meeting."]}, {"idiom": "Run out of steam", "translation": "Quedarse sin energías", "story": "Halfway through the race he ran out of steam.", "tip": "Imagina el vapor (steam) que se agota y te quedas sin fuerzas.", "emoji": "💨", "tests": ["She started well but _____ before the deadline.", "Don't start too fast or you'll _____."]}, {"idiom": "Steal someone’s thunder", "translation": "Robar protagonismo", "story": "He stole her thunder by announcing the deal first.", "tip": "Imagínate apagando una tormenta que daba atención a otro.", "emoji": "⚡", "tests": ["By presenting first he _____ and received the praise.", "Try not to _____ when someone else is being celebrated."]}, {"idiom": "Take it with a grain of salt", "translation": "Tomarlo con escepticismo", "story": "I’d take his promises with a grain of salt.", "tip": "Imagina añadir una pizca de sal ante una afirmación dudosa.", "emoji": "🧂", "tests": ["I recommend you _____ — he tends to exaggerate.", "When reading rumors, _____ and check the facts."]}, {"idiom": "Up in the air", "translation": "Indeciso / sin resolver", "story": "The plan is still up in the air; nothing is decided.", "tip": "Imagina algo en el aire sin estar fijado.", "emoji": "☁️", "tests": ["Our travel dates are still _____.", "The project's future remains _____."]}, {"idiom": "Bend over backwards", "translation": "Esforzarse mucho", "story": "They bent over backwards to accommodate our schedule.", "tip": "Imagina inclinarte tanto que casi te rompes de esfuerzo.", "emoji": "🤸", "tests": ["The staff _____ to make the guests comfortable.", "She _____ to meet every client's requirement."]}, {"idiom": "Hit the jackpot", "translation": "Tocar el premio gordo / tener gran suerte", "story": "They hit the jackpot when their startup was acquired.", "tip": "Imagina acertar el premio mayor en una máquina.", "emoji": "🎰", "tests": ["When his invention sold globally he _____ financially.", "They thought they'd _____ with the new investment."]}, {"idiom": "Keep an eye on", "translation": "Vigilar / controlar", "story": "Keep an eye on the soup while it simmers.", "tip": "Mantén tu ojo en algo para vigilarlo.", "emoji": "👀", "tests": ["Can you _____ the kids for a moment?", "Investors _____ market trends closely."]}, {"idiom": "Lose your touch", "translation": "Perder habilidad o destreza", "story": "He used to be great at chess but he lost his touch.", "tip": "Imagina que ya no tienes el 'toque' que antes te funcionaba.", "emoji": "🫰", "tests": ["After years away, the artist _____ and struggled to paint as before.", "Don't worry if you _____; practice will help."]}, {"idiom": "Miss the boat", "translation": "Perder la oportunidad", "story": "He missed the boat on that investment opportunity.", "tip": "Imagina perder un barco que ya zarpa y perder la oportunidad.", "emoji": "🚤", "tests": ["If you don't apply now you might _____.", "They waited too long and _____."]}, {"idiom": "No pain, no gain", "translation": "Sin esfuerzo no hay recompensa", "story": "He trained every day — no pain, no gain.", "tip": "Relación entre esfuerzo (dolor) y recompensa.", "emoji": "🏋️", "tests": ["You have to study; _____ if you want results.", "She followed the tough plan: _____ to improve."]}, {"idiom": "On the same page", "translation": "Estar de acuerdo / compartir comprensión", "story": "Make sure everyone is on the same page before we proceed.", "tip": "Imagina que todos miran la misma página para entenderse.", "emoji": "📄", "tests": ["We need the whole team _____ before launching.", "After the meeting, everyone was _____."]}, {"idiom": "Piece together", "translation": "Armar / reunir información", "story": "Investigators pieced together the events from CCTV footage.", "tip": "Imagina juntar piezas de un rompecabezas para entender algo.", "emoji": "🧩", "tests": ["The detectives _____ the timeline from various witnesses.", "She tried to _____ his past from old letters."]}, {"idiom": "Put all your eggs in one basket", "translation": "Arriesgar todo en una sola cosa", "story": "Don’t put all your eggs in one basket — diversify your investments.", "tip": "Imagina perder todo si una cesta se cae.", "emoji": "🥚", "tests": ["Investing all savings in one stock is like _____.", "You shouldn’t _____; spread the risk."]}, {"idiom": "Read between the lines", "translation": "Leer entre líneas", "story": "Reading between the lines, she realized he was hiding something.", "tip": "Busca el significado implícito, no solo lo explícito.", "emoji": "📖", "tests": ["If you _____ you'll see his true intentions.", "The letter seems fine, but _____ for subtle hints."]}, {"idiom": "See eye to eye", "translation": "Estar de acuerdo", "story": "They finally saw eye to eye on the budget.", "tip": "Visualiza mirarse a los ojos en acuerdo.", "emoji": "🤝", "tests": ["After discussion they _____ and reached a decision.", "Managers rarely _____ on every detail but try to agree."]}, {"idiom": "Sit on the fence", "translation": "Estar indeciso", "story": "He’s sitting on the fence about whether to move abroad.", "tip": "Imagina estar en la valla sin bajar a ningún lado.", "emoji": "🪜", "tests": ["If you _____, decide soon or you'll miss the opportunity.", "She tends to _____ instead of choosing."]}, {"idiom": "Speak of the devil", "translation": "Hablando del rey de Roma", "story": "Speak of the devil — there she is!", "tip": "Se usa cuando aparece la persona de la que se hablaba.", "emoji": "🗣️", "tests": ["We were just mentioning him and, _____, he arrived.", "_____ — we were talking about you."]}, {"idiom": "Spur of the moment", "translation": "En el impulso / sin planearlo", "story": "They took a spur-of-the-moment trip to the coast.", "tip": "Actuar por impulso, sin planificación.", "emoji": "⚡", "tests": ["It was a _____ decision to go to the concert.", "The painting sale was on the _____ and quite spontaneous."]}, {"idiom": "Stick to your guns", "translation": "Mantenerse firme en una decisión", "story": "She stuck to her guns despite the criticism.", "tip": "Mantén tu postura como si fueran tus armas.", "emoji": "🛡️", "tests": ["Even under pressure, he _____ and refused to change.", "If you believe it's right, _____ and explain why."]}, {"idiom": "Through thick and thin", "translation": "En las buenas y en las malas", "story": "They stayed friends through thick and thin.", "tip": "Amistad que resiste todas las circunstancias.", "emoji": "❤️", "tests": ["A true friend stands by you _____.", "They supported each other _____ during the crisis."]}, {"idiom": "Turn a blind eye", "translation": "Hacer la vista gorda", "story": "The manager turned a blind eye to minor infractions.", "tip": "Ignorar algo a propósito, como cerrar un ojo.", "emoji": "🙈", "tests": ["Authorities sometimes _____ to small offenses.", "Don't _____ — report the issue if it's serious."]}, {"idiom": "Wear your heart on your sleeve", "translation": "Mostrar los sentimientos abiertamente", "story": "He wears his heart on his sleeve and everyone knows how he feels.", "tip": "Imagina llevar el corazón visible en la manga.", "emoji": "💖", "tests": ["She tends to _____ and expresses emotions freely.", "If you always _____ people will know your true feelings."]}, {"idiom": "Jump the gun", "translation": "Adelantarse / precipitarse", "story": "They jumped the gun and announced before confirmation.", "tip": "Imagínate empezar una carrera antes de la señal.", "emoji": "🏃", "tests": ["Don’t _____; wait for the official statement.", "He _____ and submitted the application too early."]}, {"idiom": "Keep your fingers crossed", "translation": "Cruzar los dedos (esperar buena suerte)", "story": "I’ll keep my fingers crossed for your interview.", "tip": "Cruza los dedos como gesto de esperanza.", "emoji": "🤞", "tests": ["We _____ that the weather will be good for the event.", "_____ that the results are positive tomorrow."]}, {"idiom": "Know the ropes", "translation": "Conocer cómo funciona algo", "story": "After a month he finally knew the ropes of the new job.", "tip": "Aprender las cuerdas del oficio, la práctica necesaria.", "emoji": "🪢", "tests": ["It takes time to _____ in a complex organization.", "Once you _____ you'll work more confidently."]}, {"idiom": "Learn the hard way", "translation": "Aprender a base de errores", "story": "He learned the hard way that shortcuts don't pay off.", "tip": "La experiencia dura enseña mejor que la teoría.", "emoji": "📉", "tests": ["He _____ after losing money on a risky deal.", "Sometimes you have to _____ to understand consequences."]}, {"idiom": "Let off steam", "translation": "Desahogarse", "story": "He went for a run to let off steam after the argument.", "tip": "Liberar energía o tensión acumulada.", "emoji": "🏃‍♂️", "tests": ["She needs to _____ after that stressful meeting.", "They played football to _____ from stress."]}, {"idiom": "Lose face", "translation": "Perder prestigio o respeto", "story": "He lied and later lost face when exposed.", "tip": "Perder reputación por una mala acción.", "emoji": "😳", "tests": ["If you cheat you might _____ in front of peers.", "He tried to cover it up, but he still _____."]}, {"idiom": "On thin ice", "translation": "En situación arriesgada", "story": "After several warnings, he was on thin ice with the boss.", "tip": "Caminar sobre hielo fino puede quebrarte: situación delicada.", "emoji": "🧊", "tests": ["You're _____ if you miss another deadline.", "With that comment you're _____ at the company."]}, {"idiom": "Out of hand", "translation": "Fuera de control", "story": "The party got out of hand after midnight.", "tip": "Algo que se sale de control, difícil de manejar.", "emoji": "🔥", "tests": ["The situation quickly became _____.", "The crowd's behaviour went _____."]}, {"idiom": "Out of the woods", "translation": "Fuera de peligro / problema resuelto", "story": "The patient is out of the woods after the successful operation.", "tip": "Salir del bosque metáfora de peligro superado.", "emoji": "🌲", "tests": ["After the test results we're finally _____.", "They thought the worst was over and were _____."]}, {"idiom": "Put your money where your mouth is", "translation": "Respaldar con hechos lo que dices", "story": "If you think it's a good idea, put your money where your mouth is.", "tip": "Deja de hablar y demuestra con acciones o dinero.", "emoji": "💰", "tests": ["If you believe in the project, _____ and invest.", "Critics should _____ and support the initiative."]}, {"idiom": "Save for a rainy day", "translation": "Ahorrar para tiempos difíciles", "story": "They saved for a rainy day and avoided debt when the crisis hit.", "tip": "Guardar recursos para emergencias futuras.", "emoji": "🌧️", "tests": ["It's wise to _____ to handle unexpected expenses.", "They _____ during good years to be prepared."]}, {"idiom": "See red", "translation": "Enfadarse mucho", "story": "He saw red when he heard the news.", "tip": "Imaginar el color rojo como ira intensa.", "emoji": "🔴", "tests": ["She'll _____ if she finds out they lied.", "Try not to make him ___."]}, {"idiom": "Sleep on it", "translation": "Dormir sobre la decisión", "story": "I'll sleep on it and tell you my decision tomorrow.", "tip": "Tómate tiempo; a menudo la respuesta llega tras descansar.", "emoji": "😴", "tests": ["Let's _____ before giving a final answer.", "He decided to _____ and reconsider in the morning."]}, {"idiom": "Stick your neck out", "translation": "Arriesgarse por algo", "story": "She stuck her neck out to defend the colleague.", "tip": "Arriesgarte exponiéndote (el cuello) por alguien o algo.", "emoji": "🦒", "tests": ["He _____ to propose the risky plan to management.", "If you _____ sometimes you gain respect."]}, {"idiom": "Take the bull by the horns", "translation": "Tomar el toro por los cuernos", "story": "She took the bull by the horns and started the project herself.", "tip": "Enfrenta el problema directamente con determinación.", "emoji": "🐂", "tests": ["If no one acts, you should _____ and start now.", "He decided to _____ and resolve the conflict."]}, {"idiom": "Turn over a new leaf", "translation": "Empezar de nuevo / mejorar", "story": "After rehab he turned over a new leaf and changed his lifestyle.", "tip": "Imagina pasar la hoja para comenzar algo nuevo.", "emoji": "🍃", "tests": ["After the scandal he _____ and changed his habits.", "This year she decided to _____ and adopt healthy routines."]}, {"idiom": "Under the radar", "translation": "Sin ser detectado", "story": "They kept the project under the radar to avoid attention.", "tip": "Mantenerse fuera del foco para evitar problemas.", "emoji": "✈️", "tests": ["They kept the experiment _____ until results were clear.", "The meeting was _____ to avoid leaks."]}, {"idiom": "Water under the bridge", "translation": "Agua pasada no mueve molino", "story": "We had arguments but that's water under the bridge now.", "tip": "Lo pasado ya no importa, como el agua que fluye bajo el puente.", "emoji": "🌉", "tests": ["Forget old fights; it's _____ now.", "Their previous dispute is _____ and they reconciled."]}, {"idiom": "Weather the storm", "translation": "Superar dificultades", "story": "The company weathered the storm and recovered financially.", "tip": "Mantenerse firme hasta que pase la tormenta.", "emoji": "⛈️", "tests": ["The family managed to _____ during hard times.", "She helped the team to _____ through the crisis."]}, {"idiom": "Win hands down", "translation": "Ganar con facilidad", "story": "They won hands down due to superior preparation.", "tip": "Ganancia clara y sin esfuerzo comparativo.", "emoji": "🏆", "tests": ["With that preparation they would _____ the competition.", "Her skills meant she could _____ in any test."]}];
+
+    let seenCount = 0;
+    let recentIdioms = [];
+
+    function pickRandom() { return IDIOMS[Math.floor(Math.random() * IDIOMS.length)]; }
+
+    function render(idiomObj) {
+      document.getElementById('idiom').textContent = idiomObj.idiom;
+      document.getElementById('translation').textContent = idiomObj.translation;
+      document.getElementById('story').textContent = idiomObj.story;
+      document.getElementById('tip').textContent = idiomObj.tip;
+      document.getElementById('emoji').textContent = idiomObj.emoji;
+      // update seen count
+      document.getElementById('seenCount').textContent = seenCount;
+    }
+
+    function init() {
+      const first = pickRandom();
+      seenCount = 1;
+      recentIdioms = [first];
+      render(first);
+    }
+
+    document.getElementById('newBtn').addEventListener('click', () => {
+      // If currently in test mode, ignore until continue
+      if (!document.getElementById('testSection').classList.contains('hidden')) return;
+      // If next view will reach 5, we should show new idiom then test on next click
+      if (seenCount % 5 === 0) {
+        // Show test instead of new idiom
+        showTest();
+        return;
+      }
+      const next = pickRandom();
+      recentIdioms.push(next);
+      if (recentIdioms.length > 5) recentIdioms.shift();
+      seenCount++;
+      render(next);
+    });
+
+    document.getElementById('playIdiom').addEventListener('click', () => {
+      const text = document.getElementById('idiom').textContent;
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      } else {
+        alert('Tu navegador no soporta síntesis de voz.');
+      }
+    });
+
+    function showTest() {
+      // pick correct from recent
+      const correct = recentIdioms[Math.floor(Math.random() * recentIdioms.length)];
+      // pick a test sentence from its tests array
+      const sentence = correct.tests[Math.floor(Math.random() * correct.tests.length)];
+      document.getElementById('testSentence').textContent = sentence;
+      // prepare options: correct + 2 distractors
+      let options = [correct.idiom];
+      while (options.length < 3) {
+        const o = pickRandom().idiom;
+        if (!options.includes(o)) options.push(o);
+      }
+      options = options.sort(() => Math.random() - 0.5);
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('testSection').classList.remove('hidden');
+      document.getElementById('studySection').classList.add('hidden');
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-3 py-2 rounded-md bg-indigo-500 hover:bg-indigo-600 font-semibold';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          const feedback = document.getElementById('feedback');
+          if (opt === correct.idiom) {
+            feedback.textContent = '✅ Correcto — ' + correct.idiom;
+            feedback.className = 'mt-4 text-lg font-bold text-emerald-200';
+          } else {
+            feedback.textContent = '❌ Incorrecto. Era: ' + correct.idiom;
+            feedback.className = 'mt-4 text-lg font-bold text-rose-200';
+          }
+          document.getElementById('continueBtn').classList.remove('hidden');
+        });
+        optionsDiv.appendChild(btn);
+      });
+
+      // show sentence and options
+    }
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      document.getElementById('testSection').classList.add('hidden');
+      document.getElementById('studySection').classList.remove('hidden');
+      document.getElementById('continueBtn').classList.add('hidden');
+      // after test, show a fresh idiom
+      const next = pickRandom();
+      recentIdioms.push(next);
+      if (recentIdioms.length > 5) recentIdioms.shift();
+      seenCount++;
+      render(next);
+    });
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
